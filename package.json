@@ -1,0 +1,52 @@
+{
+  "name": "homebridge-rotel",
+  "displayName": "Rotel",
+  "version": "0.1.0",
+  "description": "Control a Rotel RC-1572MKII preamp from HomeKit and Siri: power, volume, mute and input selection",
+  "license": "MIT",
+  "author": "SmartDoIT",
+  "homepage": "https://github.com/SmartDoIT/homebridge-rotel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SmartDoIT/homebridge-rotel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SmartDoIT/homebridge-rotel/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "rotel",
+    "rc-1572",
+    "preamp",
+    "amplifier",
+    "siri"
+  ],
+  "engines": {
+    "node": "^20.18.0 || ^22.10.0 || ^24.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "!dist/test",
+    "config.schema.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc",
+    "watch": "tsc --watch",
+    "test": "node --test dist/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "homebridge": "^2.5.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.6.0"
+  }
+}

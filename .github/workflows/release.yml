@@ -1,0 +1,40 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. The release tag (for example v1.0.1)
+# must match the version in package.json. Publishing uses npm trusted publishing
+# (OpenID Connect), so no npm token is stored in this repository.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Release tag must match package.json version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "Release tag $TAG does not match package.json version $VERSION" >&2
+            exit 1
+          fi
+      # A normal publish if the trusted publisher allows it; otherwise stage the package,
+      # which then needs approval on npmjs.com (or `npm stage approve`).
+      - name: Publish
+        run: npm publish || npm stage publish

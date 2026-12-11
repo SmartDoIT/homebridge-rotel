@@ -1,0 +1,157 @@
+{
+  "pluginAlias": "Rotel",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Controls a Rotel RC-1572MKII preamp over the network (TCP port 9590): power, volume, mute and input selection. It appears in the Home app as one television-style accessory with the inputs, plus an optional \"Volume\" slider.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Accessory name",
+        "type": "string",
+        "default": "Rotel",
+        "required": true,
+        "description": "The name of the accessory in the Home app."
+      },
+      "host": {
+        "title": "Host",
+        "type": "string",
+        "required": true,
+        "placeholder": "192.168.1.50",
+        "description": "IP address or host name of the Rotel. A fixed address (or a DHCP reservation) is recommended."
+      },
+      "port": {
+        "title": "Port",
+        "type": "integer",
+        "default": 9590,
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "maxVolume": {
+        "title": "Maximum volume",
+        "type": "integer",
+        "default": 40,
+        "minimum": 1,
+        "maximum": 96,
+        "description": "Highest volume (on the amplifier's own 0-96 scale) that HomeKit can set. 100% in the Home app equals this value, so a slider or Siri can never go louder."
+      },
+      "volumeSlider": {
+        "title": "Volume slider",
+        "type": "boolean",
+        "default": true,
+        "description": "Add a \"Volume\" light whose brightness is the volume, so you get a slider in Home and can say \"set the volume to 30 percent\" to Siri. Turning it off mutes, turning it on unmutes."
+      },
+      "volumeName": {
+        "title": "Volume slider name",
+        "type": "string",
+        "default": "Volume",
+        "description": "Name of the volume slider in the Home app and for Siri."
+      },
+      "inputs": {
+        "title": "Inputs",
+        "type": "array",
+        "description": "Inputs to show, in this order, with the names you want. Leave empty to show all twelve inputs with their default names.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "title": "Input",
+              "type": "string",
+              "default": "cd",
+              "oneOf": [
+                {
+                  "title": "CD",
+                  "enum": [
+                    "cd"
+                  ]
+                },
+                {
+                  "title": "Coax 1",
+                  "enum": [
+                    "coax1"
+                  ]
+                },
+                {
+                  "title": "Coax 2",
+                  "enum": [
+                    "coax2"
+                  ]
+                },
+                {
+                  "title": "Optical 1",
+                  "enum": [
+                    "opt1"
+                  ]
+                },
+                {
+                  "title": "Optical 2",
+                  "enum": [
+                    "opt2"
+                  ]
+                },
+                {
+                  "title": "Aux",
+                  "enum": [
+                    "aux"
+                  ]
+                },
+                {
+                  "title": "Tuner",
+                  "enum": [
+                    "tuner"
+                  ]
+                },
+                {
+                  "title": "Phono",
+                  "enum": [
+                    "phono"
+                  ]
+                },
+                {
+                  "title": "Front USB",
+                  "enum": [
+                    "usb"
+                  ]
+                },
+                {
+                  "title": "Bluetooth",
+                  "enum": [
+                    "bluetooth"
+                  ]
+                },
+                {
+                  "title": "XLR (balanced)",
+                  "enum": [
+                    "bal_xlr"
+                  ]
+                },
+                {
+                  "title": "PC-USB",
+                  "enum": [
+                    "pc_usb"
+                  ]
+                }
+              ]
+            },
+            "name": {
+              "title": "Name in Home",
+              "type": "string",
+              "description": "Optional. Leave empty for the default name."
+            }
+          }
+        }
+      },
+      "pollSeconds": {
+        "title": "Status check every (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 5,
+        "description": "The amplifier reports changes by itself; this is a safety net that also detects a lost connection."
+      }
+    },
+    "required": [
+      "name",
+      "host"
+    ]
+  }
+}
