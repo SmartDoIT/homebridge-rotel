@@ -67,7 +67,7 @@ The minimum:
 
 ## Protocol
 
-The plugin keeps one TCP connection to port 9590 open and uses the [V2.0 command list](https://www.rotel.com/sites/default/files/product/rs232/RC1572%20Protocol.pdf) (software 2.65 and newer): commands end with `!`, queries with `?` and replies with `$`, with no line break. On connecting it sends `rs232_update_on!` so the amplifier reports every change, including those made with the remote or the knob, and asks for power, input, volume and mute. It reconnects by itself if the amplifier is switched off at the mains or the network drops; the accessory shows "No Response" in Home meanwhile.
+The plugin keeps one TCP connection to port 9590 open and uses the [V2.0 command list](https://www.rotel.com/sites/default/files/product/rs232/RC1572MKII%20Protocol.pdf) (software 2.65 and newer): commands end with `!`, queries with `?` and replies with `$`, with no line break. On connecting it sends `rs232_update_on!` so the amplifier reports every change, including those made with the remote or the knob, and asks for power, input, volume and mute. It reconnects by itself if the amplifier is switched off at the mains or the network drops; the accessory shows "No Response" in Home meanwhile.
 
 Software older than 2.65 uses the V1.0 commands and `!`-terminated replies, which this plugin does not support.
 
