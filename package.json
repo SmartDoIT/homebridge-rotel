@@ -1,7 +1,7 @@
 {
   "name": "homebridge-rotel",
   "displayName": "Rotel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Control a Rotel RC-1572MKII preamp from HomeKit and Siri: power, volume, mute and input selection",
   "license": "MIT",
   "author": "SmartDoIT",
