@@ -23,3 +23,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Check package metadata
+        run: |
+          node -e "
+          const fs = require('fs');
+          const pkg = require('./package.json');
+          JSON.parse(fs.readFileSync('config.schema.json', 'utf8'));
+          if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + pkg.version)) {
+            console.error('CHANGELOG.md has no entry for ' + pkg.version);
+            process.exit(1);
+          }
+          "

@@ -83,11 +83,15 @@ Needs Node 20, 22 or 24.
 
 ## Releasing
 
-1. Update `CHANGELOG.md` and bump the version: `npm version patch` (or `minor` / `major`). This commits and creates a tag `vX.Y.Z`.
-2. Push: `git push && git push --tags`.
-3. On GitHub, create a release from that tag. Publishing the release starts the **Publish to npm** workflow, which builds, tests and publishes the package to npm. The workflow refuses to publish if the tag and `package.json` version differ.
+Every release is made by pushing to `main`; there is nothing to click on GitHub.
 
-The workflow uses npm trusted publishing, so no npm token is stored in the repository. Setup (once, on npmjs.com): the package's Settings, Trusted Publisher, GitHub Actions, organisation `SmartDoIT`, repository `homebridge-rotel`, workflow `release.yml`. The very first version has to be published by hand, because the setting only exists once the package does.
+1. Add an entry for the new version to the top of `CHANGELOG.md`.
+2. Bump the version without tagging: `npm version patch --no-git-tag-version` (or `minor` / `major`).
+3. Commit and push to `main`.
+
+The **Publish to npm** workflow notices the new version, builds and tests, publishes to npm, then tags the commit `vX.Y.Z` and creates the GitHub release with the changelog entry as its notes. A version that is already tagged is skipped, and CI fails if the changelog has no entry for the `package.json` version. If npm only allows staged publishing, approve the staged version on npmjs.com.
+
+The workflow uses npm trusted publishing, so no npm token is stored in the repository. Setup (once, on npmjs.com): the package's Settings, Trusted Publisher, GitHub Actions, organisation `SmartDoIT`, repository `homebridge-rotel`, workflow `release.yml`. The very first version has to be published by hand, because the setting only exists once the package does; afterwards run the workflow from the Actions tab to create its tag and release.
 
 ## License
 
